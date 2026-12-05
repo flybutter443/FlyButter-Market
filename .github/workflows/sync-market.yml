@@ -1,0 +1,107 @@
+name: Sync FlyButter Open-Source Plugin Market
+
+on:
+  schedule:
+    # Sync hourly at :17 UTC
+    - cron: "17 * * * *"
+  push:
+    branches: ["main"]
+    paths:
+      - "registry.json"
+      - "scripts/**"
+      - "trust/**"
+      - ".github/workflows/sync-market.yml"
+  workflow_dispatch:
+  repository_dispatch:
+    types: ["plugin-released"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "flybutter-market-sync"
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout FlyButter-Market
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run sync script unit tests
+        run: python3 scripts/test_sync_market.py
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+
+      - name: Build flybutter-center publisher CLI
+        run: |
+          git clone --depth 1 https://github.com/flybutter443/FlyButter.git "$RUNNER_TEMP/flybutter"
+          cd "$RUNNER_TEMP/flybutter"
+          CGO_ENABLED=0 go build -trimpath -o "$RUNNER_TEMP/flybutter-center" ./cmd/center
+
+      - name: Prepare market signing key
+        env:
+          MARKET_SIGNING_KEY: ${{ secrets.MARKET_SIGNING_KEY }}
+        run: |
+          if [ -z "$MARKET_SIGNING_KEY" ]; then
+            echo "ERROR: Repository secret MARKET_SIGNING_KEY is not set." >&2
+            echo "Add your Ed25519 PKCS#8 PEM private key matching trust/flybutter-oss.pub under Settings -> Secrets and variables -> Actions." >&2
+            exit 1
+          fi
+          printf '%s\n' "$MARKET_SIGNING_KEY" > "$RUNNER_TEMP/market.key"
+          chmod 600 "$RUNNER_TEMP/market.key"
+
+      - name: Discover, build, sign, and publish plugin bundles
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/sync_market.py \
+            --center-bin "$RUNNER_TEMP/flybutter-center" \
+            --signing-key "$RUNNER_TEMP/market.key" \
+            --signer flybutter-oss \
+            --market-repo "${{ github.repository }}" \
+            --site-dir site
+
+      - name: Scrub temporary signing key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/market.key"
+
+      - name: Commit updated catalog index and state
+        run: |
+          if git diff --quiet catalog/index.json catalog/state.json; then
+            echo "No catalog changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add catalog/index.json catalog/state.json
+          git commit -m "chore(market): sync plugin catalog [skip ci]"
+          git push origin HEAD:main
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: sync
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

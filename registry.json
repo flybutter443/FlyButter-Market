@@ -1,0 +1,18 @@
+{
+  "topic": "flybutter-plugin",
+  "trustedOwners": [
+    "flybutter443"
+  ],
+  "extraRepos": [],
+  "builtins": [
+    {
+      "id": "hello",
+      "name": "Hello 示例插件",
+      "description": "FlyButter 官方最小示例插件，演示 gRPC Worker、调用者身份、共享主题 UI 与消息中心推送。",
+      "icon": "puzzle",
+      "repo": "flybutter443/FlyButter",
+      "subdir": "examples/hello-plugin",
+      "version": "1.0.0"
+    }
+  ]
+}
