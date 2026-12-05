@@ -1,5 +1,13 @@
 {
-  "syncedAt": "",
+  "syncedAt": "2026-12-05T10:19:46Z",
   "repos": {},
-  "builtins": {}
+  "builtins": {
+    "hello@1.0.0": {
+      "ok": true,
+      "plugins": [
+        "example.hello@1.0.0"
+      ],
+      "at": "2026-12-05T10:19:43Z"
+    }
+  }
 }

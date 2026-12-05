@@ -1,5 +1,76 @@
 {
   "apiVersion": "v1",
-  "releases": [],
-  "packages": []
+  "releases": [
+    {
+      "manifest": {
+        "apiVersion": "v1",
+        "id": "example.hello",
+        "name": "Hello Plugin",
+        "version": "1.0.0",
+        "description": "Minimal runnable FlyButter plugin demonstrating gRPC worker RPC, caller identity, shared theme UI, and Message Center publishing.",
+        "activation": "on-demand",
+        "permissions": [
+          "messages:publish"
+        ],
+        "kernel": ">=0.7.0",
+        "contributes": {
+          "pages": [
+            {
+              "id": "hello.home",
+              "label": "Hello 示例",
+              "path": "/plugins/example.hello",
+              "icon": "✨",
+              "order": 900,
+              "entry": "ui/index.html",
+              "version": "",
+              "actions": [
+                {
+                  "id": "hello.stats",
+                  "label": "读取状态",
+                  "method": "hello.stats",
+                  "readOnly": true
+                },
+                {
+                  "id": "hello.greet",
+                  "label": "发送问候",
+                  "method": "hello.greet"
+                },
+                {
+                  "id": "hello.notify",
+                  "label": "推送消息中心通知",
+                  "method": "hello.notify"
+                }
+              ]
+            }
+          ]
+        },
+        "runtime": 2
+      },
+      "artifacts": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "url": "https://github.com/flybutter443/FlyButter-Market/releases/download/bundles/example.hello-1.0.0-linux-amd64.tar.gz",
+          "sha256": "e996c2399631eb1d0964490e90f06df1ca77697a760b641017fa9d58b422c148"
+        }
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "id": "hello",
+      "name": "Hello 示例插件",
+      "description": "FlyButter 官方最小示例插件，演示 gRPC Worker、调用者身份、共享主题 UI 与消息中心推送。",
+      "icon": "puzzle",
+      "version": "1.0.0",
+      "plugins": [
+        {
+          "id": "example.hello",
+          "version": "1.0.0"
+        }
+      ],
+      "notes": "FlyButter 官方最小示例插件，演示 gRPC Worker、调用者身份、共享主题 UI 与消息中心推送。",
+      "publishedAt": "2026-12-05T10:19:43Z"
+    }
+  ]
 }
