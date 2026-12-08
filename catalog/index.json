@@ -164,6 +164,116 @@
           "sha256": "4c4f3c657ded448d248db6d8e655f26c3ea860392590e82790ac9a23c6639749"
         }
       ]
+    },
+    {
+      "manifest": {
+        "apiVersion": "v1",
+        "id": "fly.lan",
+        "name": "FlyLan 局域网远控",
+        "version": "1.0.1",
+        "description": "局域网多机实时画面与低延迟远程控制：在被控 Windows 电脑安装被控端（控制台一键下载预配置安装包），一页同时监看多台电脑实时画面，点开任意一台 1080p60 高清查看与远程控制键鼠（支持硬件编码、独立画质调节、剪贴板同步、文件拖放与批量群发）。局域网内 WebRTC 直连不经服务器；外网访问自动切换自适应码率并支持中心 TURN 中转。被控端以 Windows 系统服务运行，支持开机在线、锁屏、登录界面与 UAC 弹窗控制，跟随插件自动签名更新，并支持自定义时段离线消息中心与铃声告警。",
+        "activation": "on-demand",
+        "permissions": [
+          "messages:publish",
+          "sounds"
+        ],
+        "kernel": ">=0.8.7",
+        "contributes": {
+          "pages": [
+            {
+              "id": "plugin:fly.lan",
+              "label": "FlyLan 远控",
+              "path": "/plugins/fly.lan",
+              "icon": "▦",
+              "order": 800,
+              "entry": "ui/index.html",
+              "version": "",
+              "actions": [
+                {
+                  "id": "wall.state",
+                  "label": "查看电脑列表",
+                  "method": "wall.state",
+                  "readOnly": true
+                },
+                {
+                  "id": "wall.open",
+                  "label": "打开多屏监看",
+                  "method": "wall.open"
+                },
+                {
+                  "id": "wall.control",
+                  "label": "打开远程控制",
+                  "method": "wall.control"
+                },
+                {
+                  "id": "wall.agent",
+                  "label": "下载被控端",
+                  "method": "wall.agent"
+                },
+                {
+                  "id": "wall.rename",
+                  "label": "电脑改名",
+                  "method": "wall.rename"
+                },
+                {
+                  "id": "wall.forget",
+                  "label": "移除离线电脑",
+                  "method": "wall.forget"
+                },
+                {
+                  "id": "wall.relay",
+                  "label": "设置外网中转",
+                  "method": "wall.relay"
+                },
+                {
+                  "id": "wall.revokeControl",
+                  "label": "收回可控制链接",
+                  "method": "wall.revokeControl",
+                  "danger": true
+                },
+                {
+                  "id": "wall.revoke",
+                  "label": "收回所有访问链接",
+                  "method": "wall.revoke",
+                  "danger": true
+                },
+                {
+                  "id": "wall.alerts",
+                  "label": "设置掉线提醒",
+                  "method": "wall.alerts"
+                }
+              ]
+            }
+          ],
+          "sounds": [
+            {
+              "id": "pc_offline",
+              "label": "电脑掉线",
+              "description": "FlyLan 在线电脑在提醒时段内离线超过设定分钟数时响铃一次（可在控制台「FlyLan 远控」页配置）。",
+              "detailLabel": "电脑",
+              "color": "rose",
+              "icon": "wifi",
+              "defaultSound": "builtin:dudu",
+              "order": 40
+            }
+          ],
+          "web": true,
+          "ports": {
+            "udp": 32,
+            "tcp": 1
+          }
+        },
+        "binary": "bin/worker",
+        "runtime": 2
+      },
+      "artifacts": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "url": "https://github.com/flybutter443/FlyButter-Market/releases/download/bundles/fly.lan-1.0.1-linux-amd64.tar.gz",
+          "sha256": "fbef6d5a2161191f73e5d1be4589c7714453bc3d9537c22da0554d46711fe473"
+        }
+      ]
     }
   ],
   "packages": [
@@ -173,14 +283,29 @@
       "description": "局域网多机实时画面矩阵与超低延迟 WebRTC 远程控制：一页同时监看所有 Windows 电脑，点开单台 1080p60 远程操控与拖放传文件，外网访问自动切换中转模式。",
       "icon": "monitor",
       "version": "1.0.0",
+      "notes": "Initial open-source release of **FlyLan** (`fly.lan` / package `flylan`), a LAN multi-screen monitoring & low-latency WebRTC remote desktop plugin for [FlyButter](https://github.com/flybutter443/FlyButter).\n\n### Highlights\n- **Multi-Screen Wall**: Monitor all Windows hosts in one live grid.\n- **1080p60 WebRTC Remote Control**: Hardware-accelerated encoding, per-host quality tuning, keyboard/mouse control, clipboard sync, drag-and-drop file transfer & batch broadcast.\n- **LAN Direct + WAN TURN Relay**: Direct peer-to-peer on LAN; automatic adaptive bitrate and center TURN relay over WAN.\n- **Windows System Service Agent**: Supports boot-time online, lock screen, logon desktop, UAC prompts, and Ed25519-signed automatic updates.\n- **Offline Alerts**: Configurable schedule notifications and ringtones via FlyButter Message Center.\n\n### Compatibility\n- Requires FlyButter Kernel `>= 0.8.7` (`runtime: 2`).\n- Licensed under Apache-2.0 (see `THIRD_PARTY_NOTICES.md` for bundled external `ffmpeg.exe` under GPLv2+).",
+      "publishedAt": "2026-12-05T11:12:10Z",
       "plugins": [
         {
           "id": "fly.lan",
           "version": "1.0.0"
         }
+      ]
+    },
+    {
+      "id": "flylan",
+      "name": "FlyLan 局域网远控",
+      "description": "局域网多机实时画面矩阵与超低延迟 WebRTC 远程控制：一页同时监看所有 Windows 电脑，点开单台 1080p60 远程操控与拖放传文件，外网访问自动切换中转模式。",
+      "icon": "monitor",
+      "version": "1.0.1",
+      "plugins": [
+        {
+          "id": "fly.lan",
+          "version": "1.0.1"
+        }
       ],
-      "notes": "Initial open-source release of **FlyLan** (`fly.lan` / package `flylan`), a LAN multi-screen monitoring & low-latency WebRTC remote desktop plugin for [FlyButter](https://github.com/flybutter443/FlyButter).\n\n### Highlights\n- **Multi-Screen Wall**: Monitor all Windows hosts in one live grid.\n- **1080p60 WebRTC Remote Control**: Hardware-accelerated encoding, per-host quality tuning, keyboard/mouse control, clipboard sync, drag-and-drop file transfer & batch broadcast.\n- **LAN Direct + WAN TURN Relay**: Direct peer-to-peer on LAN; automatic adaptive bitrate and center TURN relay over WAN.\n- **Windows System Service Agent**: Supports boot-time online, lock screen, logon desktop, UAC prompts, and Ed25519-signed automatic updates.\n- **Offline Alerts**: Configurable schedule notifications and ringtones via FlyButter Message Center.\n\n### Compatibility\n- Requires FlyButter Kernel `>= 0.8.7` (`runtime: 2`).\n- Licensed under Apache-2.0 (see `THIRD_PARTY_NOTICES.md` for bundled external `ffmpeg.exe` under GPLv2+).",
-      "publishedAt": "2026-12-05T11:12:10Z"
+      "notes": "### Performance & Video Pipeline\n- **Full GPU Zero-Copy D3D11 Pipeline (`ddagrab_gpu`)**: Added `scale_d3d11` hardware scaling & BGRA→NV12 color conversion directly in VRAM, feeding `h264_nvenc`, `h264_amf`, and `h264_mf` with zero CPU `hwdownload` round-trip.\n  - Benchmark (RTX 5060 Ti): **-75.9% CPU time** on 1080p60→960×540 (`6.61s → 1.59s`), **-72.6% CPU time** on 4K60→1080p (`13.67s → 3.75s`).\n- **GPU-Assisted Scaling for CPU Encoding (`libx264`)**: Offloads scaling and BGRA→NV12 conversion to `scale_d3d11` before downloading compact NV12 (**-51.6% CPU time**).\n- **Automatic Fallback**: Seamlessly falls back from `ddagrab_gpu` → `ddagrab` (CPU download) → `gdigrab` on hybrid-GPU laptops, legacy drivers without D3D11 VideoProcessor, or custom older `ffmpeg` binaries, and updates reported capture source on the very first frame.\n- **Minimal `ffmpeg.exe` Updated (+10.7 KB)**: Rebuilt from FFmpeg `n8.1` with reproducible `scripts/patches/ffmpeg-scale-d3d11.patch` (fixes mingw GUID linkage, `hw_frames_ctx` leak, `FourCC=0`, and single-slice Texture2D pooling).\n- **Console & Control Center UI**: Displays `DXGI 零拷贝` / `DXGI 硬件缩放` capture status in host table and connection stats.\n\n### Upgrade\nExisting FlyLan `v1.0.0` installations can upgrade directly from FlyButter Plugin Center; online Windows agents will automatically download and verify the signed `v1.0.1` update (including `ffmpeg.exe` + `flylan-agent.exe`) over LAN P2P.",
+      "publishedAt": "2026-12-08T09:51:45Z"
     },
     {
       "id": "hello",
