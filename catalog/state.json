@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-22T02:44:01Z",
+  "syncedAt": "2026-12-22T05:48:07Z",
   "repos": {
     "flybutter443/FlyLan": {
       "url": "https://github.com/flybutter443/FlyLan",
@@ -17,6 +17,19 @@
             "fly.lan@1.0.1"
           ],
           "at": "2026-12-08T09:54:24Z"
+        }
+      }
+    },
+    "JIEEE-29/AuthPackage": {
+      "url": "https://github.com/JIEEE-29/AuthPackage",
+      "releases": {
+        "v0.1.0": {
+          "ok": true,
+          "plugins": [
+            "auth.steam@0.1.0",
+            "auth.totp@0.1.0"
+          ],
+          "at": "2026-12-22T05:48:03Z"
         }
       }
     }

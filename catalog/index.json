@@ -4,6 +4,262 @@
     {
       "manifest": {
         "apiVersion": "v1",
+        "id": "auth.steam",
+        "name": "Steam 令牌",
+        "version": "0.1.0",
+        "description": "集中托管 Steam Guard 手机令牌：支持拖拽或批量导入 .maFile、SDA 加密目录与 ZIP 压缩包、手填 shared_secret；服务端库密分离加密存储，实时生成 5 位动态码并支持隐私审计模式（点击查码留痕）、恢复码保管、口令加密备份与可选时间校准。",
+        "activation": "on-demand",
+        "permissions": [
+          "database"
+        ],
+        "kernel": ">=0.8.6",
+        "contributes": {
+          "pages": [
+            {
+              "id": "plugin:auth.steam",
+              "label": "Steam 令牌",
+              "path": "/plugins/auth.steam",
+              "icon": "🛡️",
+              "order": 610,
+              "entry": "ui/index.html",
+              "version": "",
+              "actions": [
+                {
+                  "id": "tokens.state",
+                  "label": "查看 Steam 令牌列表与动态码",
+                  "method": "tokens.state",
+                  "readOnly": true
+                },
+                {
+                  "id": "dashboard.tiles",
+                  "label": "查看 Steam 令牌概览卡片",
+                  "method": "dashboard.tiles",
+                  "readOnly": true
+                },
+                {
+                  "id": "tokens.revealCode",
+                  "label": "查看单条 Steam 动态码（写入审计日志）",
+                  "method": "tokens.revealCode"
+                },
+                {
+                  "id": "tokens.previewFiles",
+                  "label": "解析预览待导入的 .maFile 或压缩包",
+                  "method": "tokens.previewFiles",
+                  "readOnly": true
+                },
+                {
+                  "id": "tokens.importFiles",
+                  "label": "批量导入 Steam 令牌文件",
+                  "method": "tokens.importFiles"
+                },
+                {
+                  "id": "tokens.addManual",
+                  "label": "手动添加或粘贴 JSON 导入 Steam 令牌",
+                  "method": "tokens.addManual"
+                },
+                {
+                  "id": "tokens.update",
+                  "label": "编辑 Steam 令牌备注、分组与置顶",
+                  "method": "tokens.update"
+                },
+                {
+                  "id": "tokens.delete",
+                  "label": "删除 Steam 令牌",
+                  "method": "tokens.delete",
+                  "confirm": "删除后无法恢复，请确认已妥善保存 .maFile 或恢复码。",
+                  "danger": true
+                },
+                {
+                  "id": "tokens.showRecovery",
+                  "label": "查看恢复码（R 码）与导出单条 .maFile",
+                  "method": "tokens.showRecovery",
+                  "confirm": "此操作会显示高敏感恢复码与 .maFile 原文，并记入审计日志。",
+                  "danger": true
+                },
+                {
+                  "id": "tokens.exportBackup",
+                  "label": "导出 Steam 令牌加密备份",
+                  "method": "tokens.exportBackup"
+                },
+                {
+                  "id": "tokens.importBackup",
+                  "label": "从加密备份恢复 Steam 令牌",
+                  "method": "tokens.importBackup"
+                },
+                {
+                  "id": "tokens.settingsSave",
+                  "label": "修改隐私审计模式与时间偏移设置",
+                  "method": "tokens.settingsSave"
+                },
+                {
+                  "id": "tokens.syncTime",
+                  "label": "向 Steam 服务器校准时间偏移",
+                  "method": "tokens.syncTime"
+                }
+              ]
+            }
+          ],
+          "dashboard": [
+            {
+              "id": "steam-summary",
+              "label": "Steam 令牌",
+              "page": "plugin:auth.steam",
+              "action": "dashboard.tiles",
+              "order": 30
+            }
+          ]
+        },
+        "binary": "bin/worker",
+        "runtime": 2,
+        "package": {
+          "id": "auth",
+          "name": "令牌验证器",
+          "icon": "key"
+        }
+      },
+      "artifacts": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "url": "https://github.com/flybutter443/FlyButter-Market/releases/download/bundles/auth.steam-0.1.0-linux-amd64.tar.gz",
+          "sha256": "7109c24690df6597a603b8f385edf13b9762cb6da0fac5b93891c556182571d6"
+        }
+      ]
+    },
+    {
+      "manifest": {
+        "apiVersion": "v1",
+        "id": "auth.totp",
+        "name": "身份验证器",
+        "version": "0.1.0",
+        "description": "通用 2FA 身份验证器（兼容 TOTP / HOTP）：支持直接粘贴二维码截图（Ctrl+V）、上传二维码图片、批量导入 Google Authenticator 迁移码、粘贴 otpauth:// 链接与第三方导出 JSON；服务端加密存储，支持实时显示或隐私审计模式、口令加密备份与单条迁移二维码导出。",
+        "activation": "on-demand",
+        "permissions": [
+          "database"
+        ],
+        "kernel": ">=0.8.6",
+        "contributes": {
+          "pages": [
+            {
+              "id": "plugin:auth.totp",
+              "label": "身份验证器",
+              "path": "/plugins/auth.totp",
+              "icon": "🔐",
+              "order": 611,
+              "entry": "ui/index.html",
+              "version": "",
+              "actions": [
+                {
+                  "id": "tokens.state",
+                  "label": "查看 2FA 令牌列表与动态码",
+                  "method": "tokens.state",
+                  "readOnly": true
+                },
+                {
+                  "id": "dashboard.tiles",
+                  "label": "查看身份验证器概览卡片",
+                  "method": "dashboard.tiles",
+                  "readOnly": true
+                },
+                {
+                  "id": "tokens.revealCode",
+                  "label": "查看单条 2FA 动态码（写入审计日志）",
+                  "method": "tokens.revealCode"
+                },
+                {
+                  "id": "tokens.hotpNext",
+                  "label": "生成下一个 HOTP 计数器验证码",
+                  "method": "tokens.hotpNext"
+                },
+                {
+                  "id": "tokens.parseQR",
+                  "label": "识别上传或粘贴的二维码截图",
+                  "method": "tokens.parseQR",
+                  "readOnly": true
+                },
+                {
+                  "id": "tokens.previewText",
+                  "label": "解析预览 otpauth 链接或导出 JSON",
+                  "method": "tokens.previewText",
+                  "readOnly": true
+                },
+                {
+                  "id": "tokens.importEntries",
+                  "label": "批量导入 2FA 令牌",
+                  "method": "tokens.importEntries"
+                },
+                {
+                  "id": "tokens.addManual",
+                  "label": "手动添加 2FA 令牌",
+                  "method": "tokens.addManual"
+                },
+                {
+                  "id": "tokens.update",
+                  "label": "编辑 2FA 令牌发行方、备注、分组与置顶",
+                  "method": "tokens.update"
+                },
+                {
+                  "id": "tokens.delete",
+                  "label": "删除 2FA 令牌",
+                  "method": "tokens.delete",
+                  "confirm": "删除后无法恢复，请确认已做好备份或已在对应平台关闭 2FA。",
+                  "danger": true
+                },
+                {
+                  "id": "tokens.showQR",
+                  "label": "导出单条 2FA 迁移二维码与密钥链接",
+                  "method": "tokens.showQR",
+                  "confirm": "此操作会展示包含密钥的迁移二维码，并记入审计日志。",
+                  "danger": true
+                },
+                {
+                  "id": "tokens.exportBackup",
+                  "label": "导出 2FA 令牌加密备份",
+                  "method": "tokens.exportBackup"
+                },
+                {
+                  "id": "tokens.importBackup",
+                  "label": "从加密备份恢复 2FA 令牌",
+                  "method": "tokens.importBackup"
+                },
+                {
+                  "id": "tokens.settingsSave",
+                  "label": "修改隐私审计模式设置",
+                  "method": "tokens.settingsSave"
+                }
+              ]
+            }
+          ],
+          "dashboard": [
+            {
+              "id": "totp-summary",
+              "label": "身份验证器",
+              "page": "plugin:auth.totp",
+              "action": "dashboard.tiles",
+              "order": 31
+            }
+          ]
+        },
+        "binary": "bin/worker",
+        "runtime": 2,
+        "package": {
+          "id": "auth",
+          "name": "令牌验证器",
+          "icon": "key"
+        }
+      },
+      "artifacts": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "url": "https://github.com/flybutter443/FlyButter-Market/releases/download/bundles/auth.totp-0.1.0-linux-amd64.tar.gz",
+          "sha256": "99c4a0e06f65c51242a425191a9fa4474b0f84f00fe7844c509933d1527942b9"
+        }
+      ]
+    },
+    {
+      "manifest": {
+        "apiVersion": "v1",
         "id": "example.hello",
         "name": "Hello Plugin",
         "version": "1.0.0",
@@ -278,6 +534,25 @@
   ],
   "packages": [
     {
+      "id": "auth",
+      "name": "令牌验证器",
+      "description": "Steam 令牌（.maFile / SDA 加密 / ZIP 批量导入、5 位实时动态码与恢复码保管）与通用 2FA 身份验证器（TOTP / HOTP、截图识别二维码、Google Authenticator 批量迁移导入）。密钥库密分离加密存服务端，支持按权限控制与审计日志。",
+      "icon": "key",
+      "version": "0.1.0",
+      "plugins": [
+        {
+          "id": "auth.steam",
+          "version": "0.1.0"
+        },
+        {
+          "id": "auth.totp",
+          "version": "0.1.0"
+        }
+      ],
+      "notes": "首个版本：包含 Steam 令牌（auth.steam）与通用 2FA 身份验证器（auth.totp）两个独立插件。支持 .maFile / SDA 加密目录 / ZIP 批量导入、截图粘贴识别二维码、Google Authenticator 批量迁移导入、库密分离 AES-256-GCM 加密存储、隐私审计模式与口令加密备份（.fbauth）。",
+      "publishedAt": "2026-12-22T05:45:00Z"
+    },
+    {
       "id": "flylan",
       "name": "FlyLan 局域网远控",
       "description": "局域网多机实时画面矩阵与超低延迟 WebRTC 远程控制：一页同时监看所有 Windows 电脑，点开单台 1080p60 远程操控与拖放传文件，外网访问自动切换中转模式。",
@@ -298,14 +573,14 @@
       "description": "局域网多机实时画面矩阵与超低延迟 WebRTC 远程控制：一页同时监看所有 Windows 电脑，点开单台 1080p60 远程操控与拖放传文件，外网访问自动切换中转模式。",
       "icon": "monitor",
       "version": "1.0.1",
+      "notes": "### Performance & Video Pipeline\n- **Full GPU Zero-Copy D3D11 Pipeline (`ddagrab_gpu`)**: Added `scale_d3d11` hardware scaling & BGRA→NV12 color conversion directly in VRAM, feeding `h264_nvenc`, `h264_amf`, and `h264_mf` with zero CPU `hwdownload` round-trip.\n  - Benchmark (RTX 5060 Ti): **-75.9% CPU time** on 1080p60→960×540 (`6.61s → 1.59s`), **-72.6% CPU time** on 4K60→1080p (`13.67s → 3.75s`).\n- **GPU-Assisted Scaling for CPU Encoding (`libx264`)**: Offloads scaling and BGRA→NV12 conversion to `scale_d3d11` before downloading compact NV12 (**-51.6% CPU time**).\n- **Automatic Fallback**: Seamlessly falls back from `ddagrab_gpu` → `ddagrab` (CPU download) → `gdigrab` on hybrid-GPU laptops, legacy drivers without D3D11 VideoProcessor, or custom older `ffmpeg` binaries, and updates reported capture source on the very first frame.\n- **Minimal `ffmpeg.exe` Updated (+10.7 KB)**: Rebuilt from FFmpeg `n8.1` with reproducible `scripts/patches/ffmpeg-scale-d3d11.patch` (fixes mingw GUID linkage, `hw_frames_ctx` leak, `FourCC=0`, and single-slice Texture2D pooling).\n- **Console & Control Center UI**: Displays `DXGI 零拷贝` / `DXGI 硬件缩放` capture status in host table and connection stats.\n\n### Upgrade\nExisting FlyLan `v1.0.0` installations can upgrade directly from FlyButter Plugin Center; online Windows agents will automatically download and verify the signed `v1.0.1` update (including `ffmpeg.exe` + `flylan-agent.exe`) over LAN P2P.",
+      "publishedAt": "2026-12-08T09:51:45Z",
       "plugins": [
         {
           "id": "fly.lan",
           "version": "1.0.1"
         }
-      ],
-      "notes": "### Performance & Video Pipeline\n- **Full GPU Zero-Copy D3D11 Pipeline (`ddagrab_gpu`)**: Added `scale_d3d11` hardware scaling & BGRA→NV12 color conversion directly in VRAM, feeding `h264_nvenc`, `h264_amf`, and `h264_mf` with zero CPU `hwdownload` round-trip.\n  - Benchmark (RTX 5060 Ti): **-75.9% CPU time** on 1080p60→960×540 (`6.61s → 1.59s`), **-72.6% CPU time** on 4K60→1080p (`13.67s → 3.75s`).\n- **GPU-Assisted Scaling for CPU Encoding (`libx264`)**: Offloads scaling and BGRA→NV12 conversion to `scale_d3d11` before downloading compact NV12 (**-51.6% CPU time**).\n- **Automatic Fallback**: Seamlessly falls back from `ddagrab_gpu` → `ddagrab` (CPU download) → `gdigrab` on hybrid-GPU laptops, legacy drivers without D3D11 VideoProcessor, or custom older `ffmpeg` binaries, and updates reported capture source on the very first frame.\n- **Minimal `ffmpeg.exe` Updated (+10.7 KB)**: Rebuilt from FFmpeg `n8.1` with reproducible `scripts/patches/ffmpeg-scale-d3d11.patch` (fixes mingw GUID linkage, `hw_frames_ctx` leak, `FourCC=0`, and single-slice Texture2D pooling).\n- **Console & Control Center UI**: Displays `DXGI 零拷贝` / `DXGI 硬件缩放` capture status in host table and connection stats.\n\n### Upgrade\nExisting FlyLan `v1.0.0` installations can upgrade directly from FlyButter Plugin Center; online Windows agents will automatically download and verify the signed `v1.0.1` update (including `ffmpeg.exe` + `flylan-agent.exe`) over LAN P2P.",
-      "publishedAt": "2026-12-08T09:51:45Z"
+      ]
     },
     {
       "id": "hello",
