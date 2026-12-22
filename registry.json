@@ -3,7 +3,9 @@
   "trustedOwners": [
     "flybutter443"
   ],
-  "extraRepos": [],
+  "extraRepos": [
+    "JIEEE-29/AuthPackage"
+  ],
   "builtins": [
     {
       "id": "hello",
