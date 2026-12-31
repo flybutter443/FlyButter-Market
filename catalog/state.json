@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-30T23:44:48Z",
+  "syncedAt": "2026-12-31T04:00:01Z",
   "repos": {
     "flybutter443/FlyLan": {
       "url": "https://github.com/flybutter443/FlyLan",
@@ -38,6 +38,13 @@
             "fly.lan@1.2.1"
           ],
           "at": "2026-12-30T04:55:01Z"
+        },
+        "v1.2.2-pre.2": {
+          "ok": true,
+          "plugins": [
+            "fly.lan@1.2.2-pre.2"
+          ],
+          "at": "2026-12-31T03:59:57Z"
         }
       }
     },
@@ -59,6 +66,18 @@
             "auth.totp@0.1.0"
           ],
           "at": "2026-12-22T14:41:47Z"
+        }
+      }
+    },
+    "JIEEE-29/FlowScriptPackage": {
+      "url": "https://github.com/JIEEE-29/FlowScriptPackage",
+      "releases": {
+        "v0.1.0-pre.1": {
+          "ok": true,
+          "plugins": [
+            "flow.script@0.1.0-pre.1"
+          ],
+          "at": "2026-12-31T03:59:30Z"
         }
       }
     }

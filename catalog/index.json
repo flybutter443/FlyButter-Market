@@ -446,6 +446,94 @@
     {
       "manifest": {
         "apiVersion": "v1",
+        "id": "flow.script",
+        "name": "自动脚本",
+        "version": "0.1.0-pre.1",
+        "description": "与 FlyLan 联动的自动化脚本调度插件：在网页维护 FlowScript Studio 流程库与参数表单，勾选 FlyLan 在线电脑一键下发给局域网副机执行器运行（零占主力机与云服务器 CPU），支持实时日志回显与一键强停。",
+        "activation": "on-demand",
+        "dependencies": [
+          {
+            "id": "fly.lan",
+            "version": ">=1.2.1"
+          }
+        ],
+        "kernel": ">=0.8.7",
+        "contributes": {
+          "pages": [
+            {
+              "id": "plugin:flow.script",
+              "label": "自动脚本",
+              "path": "/plugins/flow.script",
+              "icon": "⚡",
+              "order": 810,
+              "entry": "ui/index.html",
+              "version": "",
+              "actions": [
+                {
+                  "id": "script.state",
+                  "label": "查看脚本库、在线电脑与任务状态",
+                  "method": "script.state",
+                  "readOnly": true
+                },
+                {
+                  "id": "script.saveFlow",
+                  "label": "上传或保存自动化流程",
+                  "method": "script.saveFlow"
+                },
+                {
+                  "id": "script.deleteFlow",
+                  "label": "删除自动化流程",
+                  "method": "script.deleteFlow",
+                  "confirm": "确定删除这条流程？删除后不可恢复。",
+                  "danger": true
+                },
+                {
+                  "id": "script.run",
+                  "label": "下发流程到选中电脑执行",
+                  "method": "script.run"
+                },
+                {
+                  "id": "script.stop",
+                  "label": "停止正在执行的任务",
+                  "method": "script.stop"
+                },
+                {
+                  "id": "script.clearJobs",
+                  "label": "清空已结束的历史任务",
+                  "method": "script.clearJobs"
+                },
+                {
+                  "id": "script.resetToken",
+                  "label": "重置副机执行器令牌",
+                  "method": "script.resetToken",
+                  "confirm": "重置后原有副机执行器需要更新新令牌才能继续连接，确定重置？",
+                  "danger": true
+                }
+              ]
+            }
+          ],
+          "web": true
+        },
+        "binary": "bin/worker",
+        "runtime": 2,
+        "package": {
+          "id": "flowscript",
+          "name": "自动脚本",
+          "icon": "workflow"
+        }
+      },
+      "artifacts": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "url": "https://github.com/flybutter443/FlyButter-Market/releases/download/bundles/flow.script-0.1.0-pre.1-linux-amd64.tar.gz",
+          "sha256": "add251ba0195e2a3cf59ce1044ccc5d6ea9c6b070416ba516fb05bcb45816464"
+        }
+      ]
+    },
+    {
+      "manifest": {
+        "apiVersion": "v1",
         "id": "fly.lan",
         "name": "FlyLan 局域网远控",
         "version": "1.0.0",
@@ -1025,6 +1113,127 @@
           "sha256": "a108210fa04b5e0af8ad67ea22efbd16e9bfa6665d2019b59badbfd834b4b974"
         }
       ]
+    },
+    {
+      "manifest": {
+        "apiVersion": "v1",
+        "id": "fly.lan",
+        "name": "FlyLan 局域网远控",
+        "version": "1.2.2-pre.2",
+        "description": "局域网多机实时画面与超低延迟远程控制：在被控 Windows 电脑安装被控端（控制台一键下载预配置安装包），一页同时监看多台电脑实时画面，点开任意一台 1080p60 高清查看与远程控制键鼠。内置进程内原生全 GPU 零拷贝采集与硬件编码引擎（DXGI 共享单次抓屏 + D3D11 显存缩放 + Media Foundation 硬件 MFT，支持 NVENC/AMF/QSV，不断流热调码率与帧率、响应 WebRTC PLI/FIR 与切流按需瞬发关键帧，无硬件编码时自动无缝回退 FFmpeg）；支持独立画质调节、剪贴板同步、文件拖放与批量群发。控制台与独立多屏页全面适配 FlyButter 主题风格与自定义主题色；内置状态识别接口（/api/state/*，配合 state-service 支持纯规则与 YOLO 状态标签及按状态筛选）。局域网内 WebRTC 直连不经服务器；外网访问自动切换自适应码率并支持中心 TURN 中转。被控端以 Windows 系统服务运行，支持开机在线、锁屏、登录界面与 UAC 弹窗控制，跟随插件自动签名更新，并支持自定义时段离线消息中心与铃声告警。",
+        "activation": "on-demand",
+        "permissions": [
+          "messages:publish",
+          "sounds"
+        ],
+        "kernel": ">=0.8.7",
+        "contributes": {
+          "pages": [
+            {
+              "id": "plugin:fly.lan",
+              "label": "FlyLan 远控",
+              "path": "/plugins/fly.lan",
+              "icon": "▦",
+              "order": 800,
+              "entry": "ui/index.html",
+              "version": "",
+              "actions": [
+                {
+                  "id": "wall.state",
+                  "label": "查看电脑列表",
+                  "method": "wall.state",
+                  "readOnly": true
+                },
+                {
+                  "id": "wall.open",
+                  "label": "打开多屏监看",
+                  "method": "wall.open"
+                },
+                {
+                  "id": "wall.control",
+                  "label": "打开远程控制",
+                  "method": "wall.control"
+                },
+                {
+                  "id": "wall.agent",
+                  "label": "下载被控端",
+                  "method": "wall.agent"
+                },
+                {
+                  "id": "wall.rename",
+                  "label": "电脑改名",
+                  "method": "wall.rename"
+                },
+                {
+                  "id": "wall.forget",
+                  "label": "移除离线电脑",
+                  "method": "wall.forget"
+                },
+                {
+                  "id": "wall.relay",
+                  "label": "设置外网中转",
+                  "method": "wall.relay"
+                },
+                {
+                  "id": "wall.revokeControl",
+                  "label": "收回可控制链接",
+                  "method": "wall.revokeControl",
+                  "danger": true
+                },
+                {
+                  "id": "wall.revoke",
+                  "label": "收回所有访问链接",
+                  "method": "wall.revoke",
+                  "danger": true
+                },
+                {
+                  "id": "wall.alerts",
+                  "label": "设置掉线提醒",
+                  "method": "wall.alerts"
+                },
+                {
+                  "id": "wall.stateApi",
+                  "label": "查看状态识别接口",
+                  "method": "wall.stateApi"
+                },
+                {
+                  "id": "wall.resetStateToken",
+                  "label": "重置状态识别令牌",
+                  "method": "wall.resetStateToken",
+                  "danger": true
+                }
+              ]
+            }
+          ],
+          "sounds": [
+            {
+              "id": "pc_offline",
+              "label": "电脑掉线",
+              "description": "FlyLan 在线电脑在提醒时段内离线超过设定分钟数时响铃一次（可在控制台「FlyLan 远控」页配置）。",
+              "detailLabel": "电脑",
+              "color": "rose",
+              "icon": "wifi",
+              "defaultSound": "builtin:dudu",
+              "order": 40
+            }
+          ],
+          "web": true,
+          "ports": {
+            "udp": 32,
+            "tcp": 1
+          }
+        },
+        "binary": "bin/worker",
+        "runtime": 2
+      },
+      "artifacts": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "url": "https://github.com/flybutter443/FlyButter-Market/releases/download/bundles/fly.lan-1.2.2-pre.2-linux-amd64.tar.gz",
+          "sha256": "547e46edaa8553f6d887a2bb0ea437db0dfe2eec41f46b9ae395e602e801881f"
+        }
+      ]
     }
   ],
   "packages": [
@@ -1063,6 +1272,21 @@
         {
           "id": "auth.totp",
           "version": "0.1.0"
+        }
+      ]
+    },
+    {
+      "id": "flowscript",
+      "name": "自动脚本",
+      "description": "与 FlyLan 联动的自动化脚本调度插件：在网页维护 FlowScript Studio 流程库与参数表单，勾选 FlyLan 在线电脑一键下发给局域网副机执行器运行（零占主力机与云服务器 CPU），实时查看日志与强停。",
+      "icon": "workflow",
+      "version": "0.1.0-pre.1",
+      "notes": "## FlowScriptPackage v0.1.0-pre.1 (预发布)\n\n独立 FlyButter 插件包 **\flow.script（自动脚本）**，与 \fly.lan 插件联动，实现「网页管流程、副机跑视觉、主力机零额外软件」的局域网自动化调度：\n\n- **流程库管理**：上传 FlowScript Studio 导出的 .json 流程与找图模板图（或在桌面软件内一键推送），自动解析 {{变量名}} 生成网页运行参数表单。\n- **FlyLan 联动下发**：自动读取 FlyLan 在线电脑列表（无需手动填局域网 IP），支持单台/多台批量勾选、统一参数或按电脑单独覆盖参数下发。\n- **副机执行器网关（/p/flow.script/api/runner/*）**：长轮询任务分发、实时日志与变量回显、一键强停，并通过 sdk.CallPlugin(fly.lan, agent.exec) 透传底层原子操作，确保被控主力机与云服务器均零 OCR CPU 占用。\n- **前置要求**：需配合 \fly.lan >= 1.2.2-pre.1（预发布测试版）与桌面版 FlowScript Studio v1.3.0+ 使用。",
+      "publishedAt": "2026-12-31T03:37:26Z",
+      "plugins": [
+        {
+          "id": "flow.script",
+          "version": "0.1.0-pre.1"
         }
       ]
     },
@@ -1132,14 +1356,29 @@
       "description": "局域网多机实时画面矩阵与超低延迟 WebRTC 远程控制：一页同时监看所有 Windows 电脑，点开单台 1080p60 远程操控与拖放传文件，外网访问自动切换中转模式。",
       "icon": "monitor",
       "version": "1.2.1",
+      "notes": "## FlyLan v1.2.1\n\n修复多屏切换控制时第二个屏幕出现高延迟/卡顿的问题：\n\n- **修复暂停恢复后 RTP 时间戳停滞导致浏览器缓冲飙升**：被控端 Sub.write 改为先按真实墙钟间隔推进 RTP 时间戳（通过 Pion SkipSamples，分段避免长时间暂停溢出）再以 Duration: 0 输出当前帧，彻底消除暂停恢复后与 RTCP Sender Report 错位触发 Chrome WebRTC JitterBuffer 拉爆的问题。\n- **修复快速切流同时拉起多个编码器**：被控端 Stream.Switch 切换目标流时立即从旧的未生效 want 流移除订阅，防止 CPU 编码机同时拉起多路 \ffmpeg x264 进程打满 CPU。\n- **优化前端切屏与暂停调度**：\n  - 点击卡片「控制」直接请求 ctl 流，不再先发 high 再发 ctl；退出控制或切台时不再发送多余的 high 过渡指令。\n  - 进入单机大画面时立即暂停其余后台卡片（不再延迟 2 秒并发解码）；返回多屏墙面时延迟 250ms 唤醒其他卡片，快速换台不再惊动全墙机器。\n  - 恢复播放及 ontrack 时重新应用零缓冲提示（jitterBufferTarget = 0 / playoutDelayHint = 0）并清理暂停状态。",
+      "publishedAt": "2026-12-30T04:54:01Z",
       "plugins": [
         {
           "id": "fly.lan",
           "version": "1.2.1"
         }
+      ]
+    },
+    {
+      "id": "flylan",
+      "name": "FlyLan 局域网远控",
+      "description": "局域网多机实时画面矩阵与超低延迟 WebRTC 远程控制：一页同时监看所有 Windows 电脑，点开单台 1080p60 远程操控与拖放传文件，外网访问自动切换中转模式。",
+      "icon": "monitor",
+      "version": "1.2.2-pre.2",
+      "plugins": [
+        {
+          "id": "fly.lan",
+          "version": "1.2.2-pre.2"
+        }
       ],
-      "notes": "## FlyLan v1.2.1\n\n修复多屏切换控制时第二个屏幕出现高延迟/卡顿的问题：\n\n- **修复暂停恢复后 RTP 时间戳停滞导致浏览器缓冲飙升**：被控端 Sub.write 改为先按真实墙钟间隔推进 RTP 时间戳（通过 Pion SkipSamples，分段避免长时间暂停溢出）再以 Duration: 0 输出当前帧，彻底消除暂停恢复后与 RTCP Sender Report 错位触发 Chrome WebRTC JitterBuffer 拉爆的问题。\n- **修复快速切流同时拉起多个编码器**：被控端 Stream.Switch 切换目标流时立即从旧的未生效 want 流移除订阅，防止 CPU 编码机同时拉起多路 \ffmpeg x264 进程打满 CPU。\n- **优化前端切屏与暂停调度**：\n  - 点击卡片「控制」直接请求 ctl 流，不再先发 high 再发 ctl；退出控制或切台时不再发送多余的 high 过渡指令。\n  - 进入单机大画面时立即暂停其余后台卡片（不再延迟 2 秒并发解码）；返回多屏墙面时延迟 250ms 唤醒其他卡片，快速换台不再惊动全墙机器。\n  - 恢复播放及 ontrack 时重新应用零缓冲提示（jitterBufferTarget = 0 / playoutDelayHint = 0）并清理暂停状态。",
-      "publishedAt": "2026-12-30T04:54:01Z"
+      "notes": "## FlyLan v1.2.2-pre.2 (预发布)\n\n为 FlyButter 第三方联动插件（如 \flow.script 自动脚本插件）新增超薄插件间调用通道，并修复 TestExecAgentRoundTrip 临时目录清理竞态：\n\n- **新增插件间 RPC**：\u0007gent.list（列出在线被控电脑）与 \u0007gent.exec（向指定在线被控端透传单条轻量原子操作）。\n- **被控端原子通道（TypeExec）**：在现有 FlyLan Windows 系统服务内支持按需区域截图（PNG）、像素取色、键鼠输入、窗口/进程查询与控制、用户桌面会话启动程序、命令行、剪贴板与文件读写，全程遵守各机 NoControl 权限限制。\n- 视觉模型与脚本调度完全留在外部插件/副机执行器中，被控主力机零额外常驻进程、零 OCR 占用。",
+      "publishedAt": "2026-12-31T03:39:55Z"
     },
     {
       "id": "hello",
