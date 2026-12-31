@@ -1123,6 +1123,196 @@
     {
       "manifest": {
         "apiVersion": "v1",
+        "id": "flow.script",
+        "name": "自动脚本",
+        "version": "0.3.0-pre.2",
+        "description": "与 FlyLan 和雷达业务联动的自动化脚本与工作流引擎：网页托管独立 FlowRunner 一键静默部署到指定 FlyLan 电脑；支持多步串联工作流（雷达异常/断流、屏幕识别标签、定时触发 → 确认脚本 → 条件分支启动脚本）、自定义防抖/冷却/熔断与失败铃声消息提醒。",
+        "activation": "on-demand",
+        "permissions": [
+          "messages:publish",
+          "sounds"
+        ],
+        "dependencies": [
+          {
+            "id": "fly.lan",
+            "version": ">=1.2.1"
+          },
+          {
+            "id": "radar.instances",
+            "optional": true
+          }
+        ],
+        "kernel": ">=0.8.7",
+        "contributes": {
+          "pages": [
+            {
+              "id": "plugin:flow.script",
+              "label": "自动脚本",
+              "path": "/plugins/flow.script",
+              "icon": "⚡",
+              "order": 810,
+              "entry": "ui/index.html",
+              "version": "",
+              "actions": [
+                {
+                  "id": "script.state",
+                  "label": "查看脚本库、工作流、执行器、在线电脑与任务状态",
+                  "method": "script.state",
+                  "readOnly": true
+                },
+                {
+                  "id": "script.saveFlow",
+                  "label": "上传或保存自动化流程",
+                  "method": "script.saveFlow"
+                },
+                {
+                  "id": "script.deleteFlow",
+                  "label": "删除自动化流程",
+                  "method": "script.deleteFlow",
+                  "confirm": "确定删除这条流程？删除后不可恢复。",
+                  "danger": true
+                },
+                {
+                  "id": "script.run",
+                  "label": "下发流程到选中电脑执行",
+                  "method": "script.run"
+                },
+                {
+                  "id": "script.stop",
+                  "label": "停止正在执行的任务",
+                  "method": "script.stop"
+                },
+                {
+                  "id": "script.clearJobs",
+                  "label": "清空已结束的历史任务",
+                  "method": "script.clearJobs"
+                },
+                {
+                  "id": "script.resetToken",
+                  "label": "重置副机执行器令牌",
+                  "method": "script.resetToken",
+                  "confirm": "重置后需要点一次「重启/更新执行器」同步新令牌，确定重置？",
+                  "danger": true
+                },
+                {
+                  "id": "script.runnerPkgBegin",
+                  "label": "开始上传 FlowRunner 执行器包",
+                  "method": "script.runnerPkgBegin"
+                },
+                {
+                  "id": "script.runnerPkgChunk",
+                  "label": "上传执行器包分片",
+                  "method": "script.runnerPkgChunk"
+                },
+                {
+                  "id": "script.runnerPkgFinish",
+                  "label": "完成并校验执行器包上传",
+                  "method": "script.runnerPkgFinish"
+                },
+                {
+                  "id": "script.runnerPkgDelete",
+                  "label": "删除已托管的执行器包",
+                  "method": "script.runnerPkgDelete",
+                  "confirm": "确定删除服务端托管的 FlowRunner 执行器包？",
+                  "danger": true
+                },
+                {
+                  "id": "script.executorDeploy",
+                  "label": "自动部署并启动指定 FlyLan 电脑为执行器",
+                  "method": "script.executorDeploy"
+                },
+                {
+                  "id": "script.executorRestart",
+                  "label": "重启或更新当前副机执行器",
+                  "method": "script.executorRestart"
+                },
+                {
+                  "id": "script.executorStop",
+                  "label": "停止当前副机执行器",
+                  "method": "script.executorStop",
+                  "confirm": "确定停止当前副机上的执行器并取消开机自启？",
+                  "danger": true
+                },
+                {
+                  "id": "script.executorLogs",
+                  "label": "查看副机执行器部署与运行日志",
+                  "method": "script.executorLogs",
+                  "readOnly": true
+                },
+                {
+                  "id": "workflow.save",
+                  "label": "新建或保存自动工作流规则",
+                  "method": "workflow.save"
+                },
+                {
+                  "id": "workflow.toggle",
+                  "label": "启用或停用自动工作流",
+                  "method": "workflow.toggle"
+                },
+                {
+                  "id": "workflow.delete",
+                  "label": "删除自动工作流规则",
+                  "method": "workflow.delete",
+                  "confirm": "确定删除这条工作流规则？",
+                  "danger": true
+                },
+                {
+                  "id": "workflow.test",
+                  "label": "在指定电脑上立即测试运行工作流",
+                  "method": "workflow.test"
+                },
+                {
+                  "id": "workflow.resetCircuit",
+                  "label": "重置工作流熔断与失败计数",
+                  "method": "workflow.resetCircuit"
+                },
+                {
+                  "id": "workflow.clearRuns",
+                  "label": "清空已结束的工作流记录",
+                  "method": "workflow.clearRuns"
+                },
+                {
+                  "id": "workflow.saveBindings",
+                  "label": "保存雷达实例与 FlyLan 电脑绑定关系",
+                  "method": "workflow.saveBindings"
+                }
+              ]
+            }
+          ],
+          "sounds": [
+            {
+              "id": "workflow_failed",
+              "label": "工作流修复失败",
+              "description": "自动工作流执行出错或连续失败达到上限触发熔断时响",
+              "detailLabel": "工作流",
+              "color": "red",
+              "icon": "alert",
+              "defaultSound": "builtin:dudu",
+              "order": 820
+            }
+          ],
+          "web": true
+        },
+        "binary": "bin/worker",
+        "runtime": 2,
+        "package": {
+          "id": "flylan",
+          "name": "FlyLan",
+          "icon": "monitor"
+        }
+      },
+      "artifacts": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "url": "https://github.com/flybutter443/FlyButter-Market/releases/download/bundles/flow.script-0.3.0-pre.2-linux-amd64.tar.gz",
+          "sha256": "23a4f593fbceb874e70d772a18d21d173d264daddbf0fe2cafed562ca6d889c6"
+        }
+      ]
+    },
+    {
+      "manifest": {
+        "apiVersion": "v1",
         "id": "fly.lan",
         "name": "FlyLan 局域网远控",
         "version": "1.0.0",
@@ -2313,6 +2503,21 @@
       ]
     },
     {
+      "id": "flowscript",
+      "name": "自动脚本",
+      "description": "与 FlyLan 联动的自动化脚本调度插件：在网页维护 FlowScript Studio 流程库与参数表单，勾选 FlyLan 在线电脑一键下发给局域网副机执行器运行（零占主力机与云服务器 CPU），实时查看日志与强停。",
+      "icon": "workflow",
+      "version": "0.3.0-pre.2",
+      "plugins": [
+        {
+          "id": "flow.script",
+          "version": "0.3.0-pre.2"
+        }
+      ],
+      "notes": "工作流弹窗全面白话化与精简：去掉 prev/vars/trigger/key=value/{{}} 等技术术语与英文代号；第 1 步自动简化为触发后立即执行；所选流程无参数时自动隐藏参数区，有参数时自动生成中文表单和一键填入按钮；触发条件状态值支持中文下拉选择；超时与出错选项收进带说明的「更多设置」。",
+      "publishedAt": "2026-12-31T13:27:38Z"
+    },
+    {
       "id": "flylan",
       "name": "FlyLan 局域网远控",
       "description": "局域网多机实时画面矩阵与超低延迟 WebRTC 远程控制：一页同时监看所有 Windows 电脑，点开单台 1080p60 远程操控与拖放传文件，外网访问自动切换中转模式。",
@@ -2438,14 +2643,14 @@
       "description": "局域网多机实时画面矩阵与超低延迟 WebRTC 远程控制：一页同时监看所有 Windows 电脑，点开单台 1080p60 远程操控与拖放传文件，外网访问自动切换中转模式。",
       "icon": "monitor",
       "version": "1.2.2-pre.5",
+      "notes": "在 agent.list 中返回当前正在被人工远控的电脑列表（controlling），供自动脚本工作流自动避让，避免与人工操作抢键鼠。",
+      "publishedAt": "2026-12-31T12:31:43Z",
       "plugins": [
         {
           "id": "fly.lan",
           "version": "1.2.2-pre.5"
         }
-      ],
-      "notes": "在 agent.list 中返回当前正在被人工远控的电脑列表（controlling），供自动脚本工作流自动避让，避免与人工操作抢键鼠。",
-      "publishedAt": "2026-12-31T12:31:43Z"
+      ]
     },
     {
       "id": "hello",
