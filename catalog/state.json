@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-31T06:45:35Z",
+  "syncedAt": "2026-12-31T08:51:18Z",
   "repos": {
     "flybutter443/FlyLan": {
       "url": "https://github.com/flybutter443/FlyLan",
@@ -45,6 +45,13 @@
             "fly.lan@1.2.2-pre.2"
           ],
           "at": "2026-12-31T03:59:57Z"
+        },
+        "v1.2.2-pre.3": {
+          "ok": true,
+          "plugins": [
+            "fly.lan@1.2.2-pre.3"
+          ],
+          "at": "2026-12-31T08:51:13Z"
         }
       }
     },
