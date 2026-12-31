@@ -667,6 +667,139 @@
     {
       "manifest": {
         "apiVersion": "v1",
+        "id": "flow.script",
+        "name": "自动脚本",
+        "version": "0.2.0-pre.2",
+        "description": "与 FlyLan 联动的自动化脚本调度插件：在网页上传专用 FlowRunner 执行器包并一键静默部署到任意 FlyLan 在线电脑，上传单文件 .json 流程包修改参数直接执行，支持实时日志回显与一键强停。",
+        "activation": "on-demand",
+        "dependencies": [
+          {
+            "id": "fly.lan",
+            "version": ">=1.2.1"
+          }
+        ],
+        "kernel": ">=0.8.7",
+        "contributes": {
+          "pages": [
+            {
+              "id": "plugin:flow.script",
+              "label": "自动脚本",
+              "path": "/plugins/flow.script",
+              "icon": "⚡",
+              "order": 810,
+              "entry": "ui/index.html",
+              "version": "",
+              "actions": [
+                {
+                  "id": "script.state",
+                  "label": "查看脚本库、执行器、在线电脑与任务状态",
+                  "method": "script.state",
+                  "readOnly": true
+                },
+                {
+                  "id": "script.saveFlow",
+                  "label": "上传或保存自动化流程",
+                  "method": "script.saveFlow"
+                },
+                {
+                  "id": "script.deleteFlow",
+                  "label": "删除自动化流程",
+                  "method": "script.deleteFlow",
+                  "confirm": "确定删除这条流程？删除后不可恢复。",
+                  "danger": true
+                },
+                {
+                  "id": "script.run",
+                  "label": "下发流程到选中电脑执行",
+                  "method": "script.run"
+                },
+                {
+                  "id": "script.stop",
+                  "label": "停止正在执行的任务",
+                  "method": "script.stop"
+                },
+                {
+                  "id": "script.clearJobs",
+                  "label": "清空已结束的历史任务",
+                  "method": "script.clearJobs"
+                },
+                {
+                  "id": "script.resetToken",
+                  "label": "重置副机执行器令牌",
+                  "method": "script.resetToken",
+                  "confirm": "重置后需要点一次「重启/更新执行器」同步新令牌，确定重置？",
+                  "danger": true
+                },
+                {
+                  "id": "script.runnerPkgBegin",
+                  "label": "开始上传 FlowRunner 执行器包",
+                  "method": "script.runnerPkgBegin"
+                },
+                {
+                  "id": "script.runnerPkgChunk",
+                  "label": "上传执行器包分片",
+                  "method": "script.runnerPkgChunk"
+                },
+                {
+                  "id": "script.runnerPkgFinish",
+                  "label": "完成并校验执行器包上传",
+                  "method": "script.runnerPkgFinish"
+                },
+                {
+                  "id": "script.runnerPkgDelete",
+                  "label": "删除已托管的执行器包",
+                  "method": "script.runnerPkgDelete",
+                  "confirm": "确定删除服务端托管的 FlowRunner 执行器包？",
+                  "danger": true
+                },
+                {
+                  "id": "script.executorDeploy",
+                  "label": "自动部署并启动指定 FlyLan 电脑为执行器",
+                  "method": "script.executorDeploy"
+                },
+                {
+                  "id": "script.executorRestart",
+                  "label": "重启或更新当前副机执行器",
+                  "method": "script.executorRestart"
+                },
+                {
+                  "id": "script.executorStop",
+                  "label": "停止当前副机执行器",
+                  "method": "script.executorStop",
+                  "confirm": "确定停止当前副机上的执行器并取消开机自启？",
+                  "danger": true
+                },
+                {
+                  "id": "script.executorLogs",
+                  "label": "查看副机执行器部署与运行日志",
+                  "method": "script.executorLogs",
+                  "readOnly": true
+                }
+              ]
+            }
+          ],
+          "web": true
+        },
+        "binary": "bin/worker",
+        "runtime": 2,
+        "package": {
+          "id": "flowscript",
+          "name": "自动脚本",
+          "icon": "workflow"
+        }
+      },
+      "artifacts": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "url": "https://github.com/flybutter443/FlyButter-Market/releases/download/bundles/flow.script-0.2.0-pre.2-linux-amd64.tar.gz",
+          "sha256": "5d66544349550be2605747fe736231f7c54456f9f2b59eb6759c97caffa40c0b"
+        }
+      ]
+    },
+    {
+      "manifest": {
+        "apiVersion": "v1",
         "id": "fly.lan",
         "name": "FlyLan 局域网远控",
         "version": "1.0.0",
@@ -1550,14 +1683,29 @@
       "description": "与 FlyLan 联动的自动化脚本调度插件：在网页维护 FlowScript Studio 流程库与参数表单，勾选 FlyLan 在线电脑一键下发给局域网副机执行器运行（零占主力机与云服务器 CPU），实时查看日志与强停。",
       "icon": "workflow",
       "version": "0.2.0-pre.1",
+      "notes": "新增网页上传托管 FlowRunner_Win10.zip、一键通过 FlyLan 静默部署单副机执行器（自动写入配置/开机自启/切换自动停旧机/远程查日志），以及单文件 .flow.json 流程包自动导入内嵌模板图与参数表单。",
+      "publishedAt": "2026-12-31T11:24:18Z",
       "plugins": [
         {
           "id": "flow.script",
           "version": "0.2.0-pre.1"
         }
+      ]
+    },
+    {
+      "id": "flowscript",
+      "name": "自动脚本",
+      "description": "与 FlyLan 联动的自动化脚本调度插件：在网页维护 FlowScript Studio 流程库与参数表单，勾选 FlyLan 在线电脑一键下发给局域网副机执行器运行（零占主力机与云服务器 CPU），实时查看日志与强停。",
+      "icon": "workflow",
+      "version": "0.2.0-pre.2",
+      "plugins": [
+        {
+          "id": "flow.script",
+          "version": "0.2.0-pre.2"
+        }
       ],
-      "notes": "新增网页上传托管 FlowRunner_Win10.zip、一键通过 FlyLan 静默部署单副机执行器（自动写入配置/开机自启/切换自动停旧机/远程查日志），以及单文件 .flow.json 流程包自动导入内嵌模板图与参数表单。",
-      "publishedAt": "2026-12-31T11:24:18Z"
+      "notes": "修复上传 FlowRunner_Win10.zip 时因单片超过 FlyButter 1 MiB 请求上限导致 nginx 502 的问题（分片降为 512 KiB 并支持幂等重试与速率显示），并将副机拉包改为 curl.exe 长超时防断流。",
+      "publishedAt": "2026-12-31T11:36:40Z"
     },
     {
       "id": "flylan",
