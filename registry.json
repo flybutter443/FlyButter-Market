@@ -4,7 +4,8 @@
     "flybutter443"
   ],
   "extraRepos": [
-    "JIEEE-29/AuthPackage"
+    "JIEEE-29/AuthPackage",
+    "JIEEE-29/FlowScriptPackage"
   ],
   "builtins": [
     {
