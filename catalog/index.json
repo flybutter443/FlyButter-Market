@@ -933,6 +933,196 @@
     {
       "manifest": {
         "apiVersion": "v1",
+        "id": "flow.script",
+        "name": "自动脚本",
+        "version": "0.3.0-pre.1",
+        "description": "与 FlyLan 和雷达业务联动的自动化脚本与工作流引擎：网页托管独立 FlowRunner 一键静默部署到指定 FlyLan 电脑；支持多步串联工作流（雷达异常/断流、屏幕识别标签、定时触发 → 确认脚本 → 条件分支启动脚本）、自定义防抖/冷却/熔断与失败铃声消息提醒。",
+        "activation": "on-demand",
+        "permissions": [
+          "messages:publish",
+          "sounds"
+        ],
+        "dependencies": [
+          {
+            "id": "fly.lan",
+            "version": ">=1.2.1"
+          },
+          {
+            "id": "radar.instances",
+            "optional": true
+          }
+        ],
+        "kernel": ">=0.8.7",
+        "contributes": {
+          "pages": [
+            {
+              "id": "plugin:flow.script",
+              "label": "自动脚本",
+              "path": "/plugins/flow.script",
+              "icon": "⚡",
+              "order": 810,
+              "entry": "ui/index.html",
+              "version": "",
+              "actions": [
+                {
+                  "id": "script.state",
+                  "label": "查看脚本库、工作流、执行器、在线电脑与任务状态",
+                  "method": "script.state",
+                  "readOnly": true
+                },
+                {
+                  "id": "script.saveFlow",
+                  "label": "上传或保存自动化流程",
+                  "method": "script.saveFlow"
+                },
+                {
+                  "id": "script.deleteFlow",
+                  "label": "删除自动化流程",
+                  "method": "script.deleteFlow",
+                  "confirm": "确定删除这条流程？删除后不可恢复。",
+                  "danger": true
+                },
+                {
+                  "id": "script.run",
+                  "label": "下发流程到选中电脑执行",
+                  "method": "script.run"
+                },
+                {
+                  "id": "script.stop",
+                  "label": "停止正在执行的任务",
+                  "method": "script.stop"
+                },
+                {
+                  "id": "script.clearJobs",
+                  "label": "清空已结束的历史任务",
+                  "method": "script.clearJobs"
+                },
+                {
+                  "id": "script.resetToken",
+                  "label": "重置副机执行器令牌",
+                  "method": "script.resetToken",
+                  "confirm": "重置后需要点一次「重启/更新执行器」同步新令牌，确定重置？",
+                  "danger": true
+                },
+                {
+                  "id": "script.runnerPkgBegin",
+                  "label": "开始上传 FlowRunner 执行器包",
+                  "method": "script.runnerPkgBegin"
+                },
+                {
+                  "id": "script.runnerPkgChunk",
+                  "label": "上传执行器包分片",
+                  "method": "script.runnerPkgChunk"
+                },
+                {
+                  "id": "script.runnerPkgFinish",
+                  "label": "完成并校验执行器包上传",
+                  "method": "script.runnerPkgFinish"
+                },
+                {
+                  "id": "script.runnerPkgDelete",
+                  "label": "删除已托管的执行器包",
+                  "method": "script.runnerPkgDelete",
+                  "confirm": "确定删除服务端托管的 FlowRunner 执行器包？",
+                  "danger": true
+                },
+                {
+                  "id": "script.executorDeploy",
+                  "label": "自动部署并启动指定 FlyLan 电脑为执行器",
+                  "method": "script.executorDeploy"
+                },
+                {
+                  "id": "script.executorRestart",
+                  "label": "重启或更新当前副机执行器",
+                  "method": "script.executorRestart"
+                },
+                {
+                  "id": "script.executorStop",
+                  "label": "停止当前副机执行器",
+                  "method": "script.executorStop",
+                  "confirm": "确定停止当前副机上的执行器并取消开机自启？",
+                  "danger": true
+                },
+                {
+                  "id": "script.executorLogs",
+                  "label": "查看副机执行器部署与运行日志",
+                  "method": "script.executorLogs",
+                  "readOnly": true
+                },
+                {
+                  "id": "workflow.save",
+                  "label": "新建或保存自动工作流规则",
+                  "method": "workflow.save"
+                },
+                {
+                  "id": "workflow.toggle",
+                  "label": "启用或停用自动工作流",
+                  "method": "workflow.toggle"
+                },
+                {
+                  "id": "workflow.delete",
+                  "label": "删除自动工作流规则",
+                  "method": "workflow.delete",
+                  "confirm": "确定删除这条工作流规则？",
+                  "danger": true
+                },
+                {
+                  "id": "workflow.test",
+                  "label": "在指定电脑上立即测试运行工作流",
+                  "method": "workflow.test"
+                },
+                {
+                  "id": "workflow.resetCircuit",
+                  "label": "重置工作流熔断与失败计数",
+                  "method": "workflow.resetCircuit"
+                },
+                {
+                  "id": "workflow.clearRuns",
+                  "label": "清空已结束的工作流记录",
+                  "method": "workflow.clearRuns"
+                },
+                {
+                  "id": "workflow.saveBindings",
+                  "label": "保存雷达实例与 FlyLan 电脑绑定关系",
+                  "method": "workflow.saveBindings"
+                }
+              ]
+            }
+          ],
+          "sounds": [
+            {
+              "id": "workflow_failed",
+              "label": "工作流修复失败",
+              "description": "自动工作流执行出错或连续失败达到上限触发熔断时响",
+              "detailLabel": "工作流",
+              "color": "red",
+              "icon": "alert",
+              "defaultSound": "builtin:dudu",
+              "order": 820
+            }
+          ],
+          "web": true
+        },
+        "binary": "bin/worker",
+        "runtime": 2,
+        "package": {
+          "id": "flylan",
+          "name": "FlyLan",
+          "icon": "monitor"
+        }
+      },
+      "artifacts": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "url": "https://github.com/flybutter443/FlyButter-Market/releases/download/bundles/flow.script-0.3.0-pre.1-linux-amd64.tar.gz",
+          "sha256": "14aef5a570086da775f0678d6f4fc63f9ead2ff394dff9025d16a166e609c9f5"
+        }
+      ]
+    },
+    {
+      "manifest": {
+        "apiVersion": "v1",
         "id": "fly.lan",
         "name": "FlyLan 局域网远控",
         "version": "1.0.0",
@@ -1880,6 +2070,132 @@
           "sha256": "a17fe49fb971f8296c514b85c54f2beab0b0efbbda81a6569ea2ed287138121e"
         }
       ]
+    },
+    {
+      "manifest": {
+        "apiVersion": "v1",
+        "id": "fly.lan",
+        "name": "FlyLan 局域网远控",
+        "version": "1.2.2-pre.5",
+        "description": "局域网多机实时画面与超低延迟远程控制：在被控 Windows 电脑安装被控端（控制台一键下载预配置安装包），一页同时监看多台电脑实时画面，点开任意一台 1080p60 高清查看与远程控制键鼠。内置进程内原生全 GPU 零拷贝采集与硬件编码引擎（DXGI 共享单次抓屏 + D3D11 显存缩放 + Media Foundation 硬件 MFT，支持 NVENC/AMF/QSV，不断流热调码率与帧率、响应 WebRTC PLI/FIR 与切流按需瞬发关键帧，无硬件编码时自动无缝回退 FFmpeg）；支持独立画质调节、剪贴板同步、文件拖放与批量群发。控制台与独立多屏页全面适配 FlyButter 主题风格与自定义主题色；内置状态识别接口（/api/state/*，配合 state-service 支持纯规则与 YOLO 状态标签及按状态筛选）。局域网内 WebRTC 直连不经服务器；外网访问自动切换自适应码率并支持中心 TURN 中转。被控端以 Windows 系统服务运行，支持开机在线、锁屏、登录界面与 UAC 弹窗控制，跟随插件自动签名更新，并支持自定义时段离线消息中心与铃声告警。",
+        "activation": "on-demand",
+        "permissions": [
+          "messages:publish",
+          "sounds"
+        ],
+        "kernel": ">=0.8.7",
+        "contributes": {
+          "pages": [
+            {
+              "id": "plugin:fly.lan",
+              "label": "FlyLan 远控",
+              "path": "/plugins/fly.lan",
+              "icon": "▦",
+              "order": 800,
+              "entry": "ui/index.html",
+              "version": "",
+              "actions": [
+                {
+                  "id": "wall.state",
+                  "label": "查看电脑列表",
+                  "method": "wall.state",
+                  "readOnly": true
+                },
+                {
+                  "id": "wall.open",
+                  "label": "打开多屏监看",
+                  "method": "wall.open"
+                },
+                {
+                  "id": "wall.control",
+                  "label": "打开远程控制",
+                  "method": "wall.control"
+                },
+                {
+                  "id": "wall.agent",
+                  "label": "下载被控端",
+                  "method": "wall.agent"
+                },
+                {
+                  "id": "wall.rename",
+                  "label": "电脑改名",
+                  "method": "wall.rename"
+                },
+                {
+                  "id": "wall.forget",
+                  "label": "移除离线电脑",
+                  "method": "wall.forget"
+                },
+                {
+                  "id": "wall.relay",
+                  "label": "设置外网中转",
+                  "method": "wall.relay"
+                },
+                {
+                  "id": "wall.revokeControl",
+                  "label": "收回可控制链接",
+                  "method": "wall.revokeControl",
+                  "danger": true
+                },
+                {
+                  "id": "wall.revoke",
+                  "label": "收回所有访问链接",
+                  "method": "wall.revoke",
+                  "danger": true
+                },
+                {
+                  "id": "wall.alerts",
+                  "label": "设置掉线提醒",
+                  "method": "wall.alerts"
+                },
+                {
+                  "id": "wall.stateApi",
+                  "label": "查看状态识别接口",
+                  "method": "wall.stateApi"
+                },
+                {
+                  "id": "wall.resetStateToken",
+                  "label": "重置状态识别令牌",
+                  "method": "wall.resetStateToken",
+                  "danger": true
+                }
+              ]
+            }
+          ],
+          "sounds": [
+            {
+              "id": "pc_offline",
+              "label": "电脑掉线",
+              "description": "FlyLan 在线电脑在提醒时段内离线超过设定分钟数时响铃一次（可在控制台「FlyLan 远控」页配置）。",
+              "detailLabel": "电脑",
+              "color": "rose",
+              "icon": "wifi",
+              "defaultSound": "builtin:dudu",
+              "order": 40
+            }
+          ],
+          "web": true,
+          "ports": {
+            "udp": 32,
+            "tcp": 1
+          }
+        },
+        "binary": "bin/worker",
+        "runtime": 2,
+        "package": {
+          "id": "flylan",
+          "name": "FlyLan",
+          "icon": "monitor"
+        }
+      },
+      "artifacts": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "url": "https://github.com/flybutter443/FlyButter-Market/releases/download/bundles/fly.lan-1.2.2-pre.5-linux-amd64.tar.gz",
+          "sha256": "86321f50b7ad103d921f0c99e81171c9c615401b23144a764e63f3890e8e80c8"
+        }
+      ]
     }
   ],
   "packages": [
@@ -1978,6 +2294,21 @@
         {
           "id": "flow.script",
           "version": "0.2.0-pre.3"
+        }
+      ]
+    },
+    {
+      "id": "flowscript",
+      "name": "自动脚本",
+      "description": "与 FlyLan 联动的自动化脚本调度插件：在网页维护 FlowScript Studio 流程库与参数表单，勾选 FlyLan 在线电脑一键下发给局域网副机执行器运行（零占主力机与云服务器 CPU），实时查看日志与强停。",
+      "icon": "workflow",
+      "version": "0.3.0-pre.1",
+      "notes": "新增自定义多步工作流引擎：支持 RadarPackage 雷达实例状态（报错/无数据断流/自定义字段组合）、FlyLan 屏幕标签、定时触发；支持多步脚本串联与基于上一步输出变量的条件分支；支持自定义持续防抖/单机冷却/连续失败熔断/远控避让/自动排除执行器；修复成功静默记录，失败或熔断推送 FlyButter 消息中心并触发 workflow_failed 铃声提醒；内置雷达与 FlyLan 电脑自动/手动绑定表与单机测试运行。",
+      "publishedAt": "2026-12-31T12:31:54Z",
+      "plugins": [
+        {
+          "id": "flow.script",
+          "version": "0.3.0-pre.1"
         }
       ]
     },
@@ -2092,14 +2423,29 @@
       "description": "局域网多机实时画面矩阵与超低延迟 WebRTC 远程控制：一页同时监看所有 Windows 电脑，点开单台 1080p60 远程操控与拖放传文件，外网访问自动切换中转模式。",
       "icon": "monitor",
       "version": "1.2.2-pre.4",
+      "notes": "为 FlyLan 单独划分侧边栏分区（FlyLan，显示器图标），与自动脚本插件归入同一分区。",
+      "publishedAt": "2026-12-31T12:02:09Z",
       "plugins": [
         {
           "id": "fly.lan",
           "version": "1.2.2-pre.4"
         }
+      ]
+    },
+    {
+      "id": "flylan",
+      "name": "FlyLan 局域网远控",
+      "description": "局域网多机实时画面矩阵与超低延迟 WebRTC 远程控制：一页同时监看所有 Windows 电脑，点开单台 1080p60 远程操控与拖放传文件，外网访问自动切换中转模式。",
+      "icon": "monitor",
+      "version": "1.2.2-pre.5",
+      "plugins": [
+        {
+          "id": "fly.lan",
+          "version": "1.2.2-pre.5"
+        }
       ],
-      "notes": "为 FlyLan 单独划分侧边栏分区（FlyLan，显示器图标），与自动脚本插件归入同一分区。",
-      "publishedAt": "2026-12-31T12:02:09Z"
+      "notes": "在 agent.list 中返回当前正在被人工远控的电脑列表（controlling），供自动脚本工作流自动避让，避免与人工操作抢键鼠。",
+      "publishedAt": "2026-12-31T12:31:43Z"
     },
     {
       "id": "hello",
